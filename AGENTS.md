@@ -42,3 +42,10 @@ Whenever working on Unity / C# projects, follow these global rules strictly:
 - **カプセル化**: インスペクター公開変数は `public` ではなく `[SerializeField] private` を使用すること。
 - **キャッシュとパフォーマンス**: `Update()` / `FixedUpdate()` 内で `GetComponent`、`GameObject.Find`、`Camera.main`、不要なメモリ確保（GC Alloc / `new List()` / LINQ）を避け、`Awake()` または `Start()` でキャッシュすること。
 - **非推奨 API の回避**: 対象 Unity バージョンの仕様に準拠し、非推奨（Obsolete）の API は使用しないこと。
+
+## 5. 開発ログ（`DEVLOG.md`）の記録ルール
+- 機能実装・仕様変更・バグ修正などの作業を行った際は、プロジェクトルートの `DEVLOG.md` に以下の項目を必ず追記すること：
+  - **課題**: 何が問題だったか、何を実現しようとしたか。
+  - **選択肢（比較検討）**: 検討した複数の案とそれぞれのメリット・デメリット。
+  - **決定内容と理由**: 採用した案とその理由。
+  - **プレイ画面・比較記録**: 実際のプレイ画面のスクリーンショットや動画、または Before / After の動作確認結果。
