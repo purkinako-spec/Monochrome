@@ -118,6 +118,18 @@ namespace Runtime.Dialogue
             ApplySpeakerFont(currentSpeakerID);
         }
 
+        public static event Action<DialogueViewWindow> OnAnyViewInitialized;
+        public static event Action<DialogueViewWindow> OnAnyTypingForceCompleted;
+        public static Func<string, string> SpeakerFontStyleResolver;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            OnAnyViewInitialized = null;
+            OnAnyTypingForceCompleted = null;
+            SpeakerFontStyleResolver = null;
+        }
+
         /// <summary>
         /// 現在の話者の CharacterProfile に基づいてフォントを適用します。
         /// 永続フラグが立っていない限り、各セリフの開始時に自動呼び出しされます。
@@ -128,54 +140,16 @@ namespace Runtime.Dialogue
             if (isFontPersistent) return;
 
             string style = "default";
-            var portraitHandler = UnityEngine.Object.FindAnyObjectByType<Runtime.Dialogue.Plugins.Portraits.StandardUIPortraitHandler>();
-            if (portraitHandler != null && !string.IsNullOrEmpty(speakerID))
+            if (!string.IsNullOrEmpty(speakerID) && SpeakerFontStyleResolver != null)
             {
-                var profile = portraitHandler.FindProfile(speakerID);
-                if (profile != null && !string.IsNullOrEmpty(profile.defaultFontStyle))
+                string resolved = SpeakerFontStyleResolver.Invoke(speakerID);
+                if (!string.IsNullOrEmpty(resolved))
                 {
-                    style = profile.defaultFontStyle;
+                    style = resolved;
                 }
             }
 
             SetFontStyle(style, false);
-        }
-
-        private DialogueTextAnimator textAnimator;
-        private DialogueTextScrambler textScrambler;
-
-        public DialogueTextAnimator GetOrAddTextAnimator()
-        {
-            if (textAnimator == null && bodyText != null)
-            {
-                textAnimator = bodyText.GetComponent<DialogueTextAnimator>();
-                if (textAnimator == null)
-                {
-                    textAnimator = bodyText.gameObject.AddComponent<DialogueTextAnimator>();
-                }
-            }
-            return textAnimator;
-        }
-
-        public DialogueTextScrambler GetOrAddTextScrambler()
-        {
-            if (textScrambler == null && bodyText != null)
-            {
-                textScrambler = bodyText.GetComponent<DialogueTextScrambler>();
-                if (textScrambler == null)
-                {
-                    textScrambler = bodyText.gameObject.AddComponent<DialogueTextScrambler>();
-                }
-            }
-            return textScrambler;
-        }
-
-        public static event Action<DialogueViewWindow> OnAnyViewInitialized;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics()
-        {
-            OnAnyViewInitialized = null;
         }
 
         public void InitializeView()
@@ -292,6 +266,7 @@ namespace Runtime.Dialogue
             if (bodyText != null) bodyText.maxVisibleCharacters = 99999;
 
             ExecuteRemainingCommands(true);
+            OnAnyTypingForceCompleted?.Invoke(this);
             onCompleteCallback?.Invoke();
         }
 

@@ -51,11 +51,13 @@ namespace Runtime.Dialogue.Plugins.Commands
         private void OnEnable()
         {
             DialogueViewWindow.OnAnyViewInitialized += HandleViewInitialized;
+            DialogueViewWindow.OnAnyTypingForceCompleted += HandleTypingForceCompleted;
         }
 
         private void OnDisable()
         {
             DialogueViewWindow.OnAnyViewInitialized -= HandleViewInitialized;
+            DialogueViewWindow.OnAnyTypingForceCompleted -= HandleTypingForceCompleted;
         }
 
         private void HandleViewInitialized(DialogueViewWindow view)
@@ -63,6 +65,15 @@ namespace Runtime.Dialogue.Plugins.Commands
             if (activeScrambler != null)
             {
                 activeScrambler.ClearScrambles();
+                activeScrambler = null;
+            }
+        }
+
+        private void HandleTypingForceCompleted(DialogueViewWindow view)
+        {
+            if (activeScrambler != null)
+            {
+                activeScrambler.ResolveAllScrambles();
                 activeScrambler = null;
             }
         }
@@ -104,6 +115,17 @@ namespace Runtime.Dialogue.Plugins.Commands
             return dialogueView;
         }
 
+        internal DialogueTextScrambler GetOrAddScrambler(DialogueViewWindow view)
+        {
+            if (view == null || view.BodyText == null) return null;
+            var scrambler = view.BodyText.GetComponent<DialogueTextScrambler>();
+            if (scrambler == null)
+            {
+                scrambler = view.BodyText.gameObject.AddComponent<DialogueTextScrambler>();
+            }
+            return scrambler;
+        }
+
         private void ApplyStart(DialogueCommand command)
         {
             var view = GetDialogueView();
@@ -113,7 +135,7 @@ namespace Runtime.Dialogue.Plugins.Commands
                 return;
             }
 
-            var scrambler = view.GetOrAddTextScrambler();
+            var scrambler = GetOrAddScrambler(view);
             if (scrambler == null) return;
             activeScrambler = scrambler;
 
@@ -175,7 +197,7 @@ namespace Runtime.Dialogue.Plugins.Commands
             var view = owner.GetDialogueView();
             if (view == null) return;
 
-            var scrambler = view.GetOrAddTextScrambler();
+            var scrambler = owner.GetOrAddScrambler(view);
             scrambler?.CloseLastScrambleRange(command.CharacterIndex);
         }
     }

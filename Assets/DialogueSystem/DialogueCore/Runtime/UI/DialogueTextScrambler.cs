@@ -47,6 +47,18 @@ namespace Runtime.Dialogue
         }
 
         /// <summary>
+        /// 実行中のスクランブルを即座に完了し、元のテキストを復元します。
+        /// </summary>
+        public void ResolveAllScrambles()
+        {
+            if (targetText != null && !string.IsNullOrEmpty(originalText) && targetText.text != originalText)
+            {
+                targetText.text = originalText;
+            }
+            ClearScrambles();
+        }
+
+        /// <summary>
         /// 登録されているスクランブル演出をすべてクリアします。
         /// </summary>
         public void ClearScrambles()

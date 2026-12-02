@@ -189,6 +189,24 @@ namespace Runtime.Dialogue.Plugins.Portraits
             }
         }
 
+        private void OnEnable()
+        {
+            DialogueViewWindow.SpeakerFontStyleResolver = ResolveSpeakerFontStyle;
+        }
+
+        private void OnDisable()
+        {
+            if (DialogueViewWindow.SpeakerFontStyleResolver == ResolveSpeakerFontStyle)
+            {
+                DialogueViewWindow.SpeakerFontStyleResolver = null;
+            }
+        }
+
+        private string ResolveSpeakerFontStyle(string speakerID)
+        {
+            return FindProfile(speakerID)?.defaultFontStyle;
+        }
+
         private void Start()
         {
             if (DialoguePortraitDispatcher.Instance != null)

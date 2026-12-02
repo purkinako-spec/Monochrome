@@ -20,21 +20,25 @@ namespace Runtime.Dialogue.Plugins.Localization
     public class DialogueLocalizationManager : MonoBehaviour
     {
         private static DialogueLocalizationManager instance;
+        private static bool isQuitting = false;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             instance = null;
+            isQuitting = false;
         }
 
         public static DialogueLocalizationManager Instance
         {
             get
             {
+                if (isQuitting) return null;
+
                 if (instance == null || !instance)
                 {
                     instance = FindFirstObjectByType<DialogueLocalizationManager>();
-                    if ((instance == null || !instance) && Application.isPlaying)
+                    if ((instance == null || !instance) && Application.isPlaying && !isQuitting)
                     {
                         var go = new GameObject("[DialogueLocalizationManager]");
                         instance = go.AddComponent<DialogueLocalizationManager>();
@@ -116,6 +120,20 @@ namespace Runtime.Dialogue.Plugins.Localization
             }
 
             EnsureInitialized();
+        }
+
+        private void OnApplicationQuit()
+        {
+            isQuitting = true;
+        }
+
+        private void OnDestroy()
+        {
+            if (instance == this)
+            {
+                isQuitting = true;
+                instance = null;
+            }
         }
 
         private async void Start()

@@ -1905,6 +1905,55 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1096329797
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1096329799}
+  - component: {fileID: 1096329798}
+  m_Layer: 0
+  m_Name: GlobalVolume
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1096329798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1096329797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: b58b8c6eea668ea42b5d404336b7e2f6, type: 2}
+--- !u!4 &1096329799
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1096329797}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1160775451
 GameObject:
   m_ObjectHideFlags: 0
@@ -2311,7 +2360,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.size
-      value: 12
+      value: 13
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.data[1].id
@@ -2354,6 +2403,10 @@ PrefabInstance:
       value: ScrambleTest
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[12].id
+      value: CommandsDemo
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.data[6].isEnabled
       value: 1
       objectReference: {fileID: 0}
@@ -2367,6 +2420,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.data[11].isEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[12].isEnabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
@@ -2410,6 +2467,10 @@ PrefabInstance:
       value: ChangePortraitTest
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[12].defaultTitle
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.data[6].directContainer
       value: 
       objectReference: {fileID: 11400000, guid: c506cc27cc8a72a44890eb3907072db7, type: 2}
@@ -2429,6 +2490,10 @@ PrefabInstance:
       propertyPath: entries.Array.data[11].directContainer
       value: 
       objectReference: {fileID: 11400000, guid: 2d40a99a8813b004e9eb595af3d7b2ca, type: 2}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[12].directContainer
+      value: 
+      objectReference: {fileID: 11400000, guid: 8b1cf5db9dba3c14481fd5885fb93c34, type: 2}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.data[6].dialogueContainerAddress
       value: 
@@ -3415,7 +3480,7 @@ MonoBehaviour:
     m_Bits: 1
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
-  m_RenderPostProcessing: 0
+  m_RenderPostProcessing: 1
   m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
@@ -3920,3 +3985,4 @@ SceneRoots:
   - {fileID: 100000022}
   - {fileID: 987906248}
   - {fileID: 1354780054}
+  - {fileID: 1096329799}

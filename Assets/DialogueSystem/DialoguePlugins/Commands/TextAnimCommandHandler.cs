@@ -109,6 +109,17 @@ namespace Runtime.Dialogue.Plugins.Commands
             return dialogueView;
         }
 
+        internal DialogueTextAnimator GetOrAddAnimator(DialogueViewWindow view)
+        {
+            if (view == null || view.BodyText == null) return null;
+            var anim = view.BodyText.GetComponent<DialogueTextAnimator>();
+            if (anim == null)
+            {
+                anim = view.BodyText.gameObject.AddComponent<DialogueTextAnimator>();
+            }
+            return anim;
+        }
+
         private void ApplyStart(DialogueCommand command)
         {
             var view = GetDialogueView();
@@ -118,7 +129,7 @@ namespace Runtime.Dialogue.Plugins.Commands
                 return;
             }
 
-            var animator = view.GetOrAddTextAnimator();
+            var animator = GetOrAddAnimator(view);
             if (animator == null) return;
             activeAnimator = animator;
 
@@ -182,7 +193,7 @@ namespace Runtime.Dialogue.Plugins.Commands
             var view = owner.GetDialogueView();
             if (view == null) return;
 
-            var animator = view.GetOrAddTextAnimator();
+            var animator = owner.GetOrAddAnimator(view);
             animator?.CloseLastAnimationRange(command.CharacterIndex);
         }
     }

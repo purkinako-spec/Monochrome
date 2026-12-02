@@ -1252,6 +1252,7 @@ GameObject:
   - component: {fileID: 7719283018274619283}
   - component: {fileID: 3956740248745529191}
   - component: {fileID: 1471314038981872721}
+  - component: {fileID: 339962283356007428}
   m_Layer: 0
   m_Name: CommandHandlers
   m_TagString: Untagged
@@ -1554,6 +1555,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Runtime.Dialogue.Plugins.Commands.ScrambleCommandHandler
   dialogueView: {fileID: 6113977625182445273}
+--- !u!114 &339962283356007428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4972252349651462805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f5375f9afdec2240954fe127e1e0c8f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Runtime.Dialogue.Commands.VignetteCommandHandler
+  postProcessVolume: {fileID: 0}
 --- !u!1 &5067534651970326989
 GameObject:
   m_ObjectHideFlags: 0
