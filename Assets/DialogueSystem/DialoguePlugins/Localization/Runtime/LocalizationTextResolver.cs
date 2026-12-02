@@ -10,25 +10,49 @@ namespace Runtime.Dialogue.Plugins.Localization
     /// </summary>
     public class LocalizationTextResolver : IDialogueTextResolver
     {
+        public enum ResolverMode
+        {
+            Uninitialized,
+            Passthrough,
+            TableActive
+        }
+
         private DialogueTextTable currentTable;
+        private ResolverMode mode = ResolverMode.Uninitialized;
 
         public DialogueTextTable CurrentTable => currentTable;
+        public ResolverMode Mode => mode;
 
         public LocalizationTextResolver(DialogueTextTable table = null)
         {
-            currentTable = table;
+            if (table != null)
+            {
+                SetTable(table);
+            }
         }
 
         public void SetTable(DialogueTextTable table)
         {
             currentTable = table;
+            mode = table != null ? ResolverMode.TableActive : ResolverMode.Passthrough;
+        }
+
+        public void SetPassthrough()
+        {
+            currentTable = null;
+            mode = ResolverMode.Passthrough;
         }
 
         public string ResolveText(string nodeID, string defaultText)
         {
-            if (currentTable == null)
+            if (mode == ResolverMode.Passthrough)
             {
-                Debug.LogWarning($"[LocalizationTextResolver] currentTable is NULL! nodeID={nodeID}");
+                return defaultText;
+            }
+
+            if (mode == ResolverMode.Uninitialized || currentTable == null)
+            {
+                Debug.LogWarning($"[LocalizationTextResolver] 言語テーブルが未初期化です (Uninitialized)! nodeID={nodeID}");
                 return defaultText;
             }
 

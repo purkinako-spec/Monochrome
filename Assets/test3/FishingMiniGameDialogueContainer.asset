@@ -18,7 +18,7 @@ MonoBehaviour:
     nextNodeID: Node_7c912
     nodeID: Node_1f273
     speakerName: "\u91E3\u308A\u4EBA"
-    dialogueText: "\u3088\u3057\u59CB\u3081\u3088\u3046!!"
+    dialogueText: "[textanim:mode=alternate, amp=6, speed=8, phase=0]\u3088\u3057\u59CB\u3081\u3088\u3046!![/textanim]"
     choices: []
   - graphPosition: {x: 420, y: 320}
     nextNodeID: Node_cd479

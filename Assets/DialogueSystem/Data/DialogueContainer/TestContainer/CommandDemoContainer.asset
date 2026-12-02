@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcc6dcf3673927a488b8d4f7d6fd5ffb, type: 3}
+  m_Name: CommandDemoContainer
+  m_EditorClassIdentifier: Assembly-CSharp::Runtime.Dialogue.Core.DialogueContainer
+  startNodeID: Node_demo_01
+  allNodes:
+  - graphPosition: {x: 100, y: 100}
+    nextNodeID: Node_demo_02
+    nodeID: Node_demo_01
+    speakerName: System
+    dialogueText: "[dialogue_fade:type=in,time=0.5][speed:value=20]\u30B3\u30DE\u30F3\u30C9\u30C7\u30E2\u3078\u3088\u3046\u3053\u305D\u3002[wait:time=0.5][speed:value=80]\u6587\u5B57\u9001\u308A\u901F\u5EA6\u3084\u5F85\u6A5F\u30B3\u30DE\u30F3\u30C9\u306E\u30C6\u30B9\u30C8\u3067\u3059\u3002"
+    choices: []
+  - graphPosition: {x: 420, y: 100}
+    nextNodeID: Node_demo_03
+    nodeID: Node_demo_02
+    speakerName: System
+    dialogueText: "[textanim:type=wave]\u3053\u306E\u3088\u3046\u306B\u30C6\u30AD\u30B9\u30C8\u306B\u30A2\u30CB\u30E1\u30FC\u30B7\u30E7\u30F3\u3092\u4ED8\u3051\u308B\u3053\u3068\u3082\u3067\u304D\u307E\u3059\u3002[/textanim]"
+    choices: []
+  - graphPosition: {x: 740, y: 100}
+    nextNodeID: Node_demo_04
+    nodeID: Node_demo_03
+    speakerName: System
+    dialogueText: "[scramble]\u6697\u53F7\u5316\u3055\u308C\u305F\u6587\u5B57\u304C\u89E3\u8AAD\u3055\u308C\u308B\u3088\u3046\u306A\u6F14\u51FA[/scramble]\u3082\u53EF\u80FD\u3067\u3059\u3002"
+    choices: []
+  - graphPosition: {x: 1060, y: 100}
+    nextNodeID: Node_demo_05
+    nodeID: Node_demo_04
+    speakerName: System
+    dialogueText: "[shake][vignette:intensity=0.5]\u753B\u9762\u306E\u63FA\u308C\u3084\u30D3\u30CD\u30C3\u30C8\u52B9\u679C\u3067\u7DCA\u5F35\u611F\u3092\u6F14\u51FA\u3067\u304D\u307E\u3059\u3002"
+    choices: []
+  - graphPosition: {x: 1380, y: 100}
+    nextNodeID: Node_demo_06
+    nodeID: Node_demo_05
+    speakerName: System
+    dialogueText: "[fade_out][wait:time=0.4][fade_in]\u30D5\u30A7\u30FC\u30C9\u30A2\u30A6\u30C8\u30FB\u30D5\u30A7\u30FC\u30C9\u30A4\u30F3\u306B\u3088\u308B\u5834\u9762\u8EE2\u63DB\u306E\u30C6\u30B9\u30C8\u3067\u3059\u3002"
+    choices: []
+  - graphPosition: {x: 1700, y: 100}
+    nextNodeID: 
+    nodeID: Node_demo_06
+    speakerName: System
+    dialogueText: "[set_flag:key=demo_visited,value=1]\u30D5\u30E9\u30B0\u3092\u30BB\u30C3\u30C8\u3057\u307E\u3057\u305F\u3002\u30C7\u30E2\u3092\u7D9A\u3051\u307E\u3059\u304B\uFF1F"
+    choices:
+    - choiceText: "\u6700\u521D\u304B\u3089\u3082\u3046\u4E00\u5EA6\u898B\u308B"
+      targetNodeID: Node_demo_01
+      branchType: PrefabUIBranchHandler
+      conditionKey: 
+      conditionOperator: 0
+      conditionValue: 0
+    - choiceText: "\u30C7\u30E2\u3092\u7D42\u4E86\u3059\u308B"
+      targetNodeID: Node_demo_end
+      branchType: PrefabUIBranchHandler
+      conditionKey: 
+      conditionOperator: 0
+      conditionValue: 0
+  - graphPosition: {x: 2296, y: 100}
+    nextNodeID: 
+    nodeID: Node_demo_end
+    speakerName: System
+    dialogueText: "[vignette:intensity=0]\u30C7\u30E2\u3092\u7D42\u4E86\u3057\u307E\u3059\u3002\u304A\u75B2\u308C\u69D8\u3067\u3057\u305F\u3002[end_dialogue]"
+    choices: []

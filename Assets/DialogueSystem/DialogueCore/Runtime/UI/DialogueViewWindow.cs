@@ -141,6 +141,43 @@ namespace Runtime.Dialogue
             SetFontStyle(style, false);
         }
 
+        private DialogueTextAnimator textAnimator;
+        private DialogueTextScrambler textScrambler;
+
+        public DialogueTextAnimator GetOrAddTextAnimator()
+        {
+            if (textAnimator == null && bodyText != null)
+            {
+                textAnimator = bodyText.GetComponent<DialogueTextAnimator>();
+                if (textAnimator == null)
+                {
+                    textAnimator = bodyText.gameObject.AddComponent<DialogueTextAnimator>();
+                }
+            }
+            return textAnimator;
+        }
+
+        public DialogueTextScrambler GetOrAddTextScrambler()
+        {
+            if (textScrambler == null && bodyText != null)
+            {
+                textScrambler = bodyText.GetComponent<DialogueTextScrambler>();
+                if (textScrambler == null)
+                {
+                    textScrambler = bodyText.gameObject.AddComponent<DialogueTextScrambler>();
+                }
+            }
+            return textScrambler;
+        }
+
+        public static event Action<DialogueViewWindow> OnAnyViewInitialized;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            OnAnyViewInitialized = null;
+        }
+
         public void InitializeView()
         {
             if (windowRoot != null) windowRoot.SetActive(true);
@@ -152,6 +189,8 @@ namespace Runtime.Dialogue
 
             var bgImage = windowRoot != null ? windowRoot.GetComponent<UnityEngine.UI.Image>() : null;
             if (bgImage != null) bgImage.enabled = true;
+
+            OnAnyViewInitialized?.Invoke(this);
         }
 
         public void CloseView()
@@ -210,23 +249,24 @@ namespace Runtime.Dialogue
 
             while (currentVisibleIndex < totalVisibleChars)
             {
-                int pendingCommands = 0;
                 if (currentCommands != null)
                 {
                     foreach (var cmd in currentCommands)
                     {
                         if (cmd != null && !cmd.IsExecuted && cmd.CharacterIndex == currentVisibleIndex)
                         {
-                            pendingCommands++;
                             if (DialogueEventDispatcher.Instance != null)
-                                DialogueEventDispatcher.Instance.ExecuteCommand(cmd, () => pendingCommands--);
-                            else
-                                pendingCommands--;
+                            {
+                                bool isDone = false;
+                                DialogueEventDispatcher.Instance.ExecuteCommand(cmd, () => isDone = true);
+                                if (!isDone)
+                                {
+                                    yield return new WaitUntil(() => isDone);
+                                }
+                            }
                         }
                     }
                 }
-
-                if (pendingCommands > 0) yield return new WaitUntil(() => pendingCommands <= 0);
 
                 currentVisibleIndex++;
                 bodyText.maxVisibleCharacters = currentVisibleIndex;

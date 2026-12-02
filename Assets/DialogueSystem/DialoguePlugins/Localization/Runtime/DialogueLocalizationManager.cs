@@ -20,26 +20,17 @@ namespace Runtime.Dialogue.Plugins.Localization
     public class DialogueLocalizationManager : MonoBehaviour
     {
         private static DialogueLocalizationManager instance;
-        private static bool isQuitting = false;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             instance = null;
-            isQuitting = false;
         }
-
-        /// <summary>
-        /// インスタンスが既に存在し、かつ終了処理中でないかどうか（自動生成を行わずに確認する場合に使用）
-        /// </summary>
-        public static bool HasInstance => !isQuitting && instance != null && instance;
 
         public static DialogueLocalizationManager Instance
         {
             get
             {
-                if (isQuitting) return null;
-
                 if (instance == null || !instance)
                 {
                     instance = FindFirstObjectByType<DialogueLocalizationManager>();
@@ -79,6 +70,9 @@ namespace Runtime.Dialogue.Plugins.Localization
         private ILanguageAssetLoader assetLoader;
         private LocalizationTextResolver textResolver;
         private LoadedLanguageAssets currentAssets;
+        private Task<bool> initializationTask;
+
+        public Task<bool> InitializationTask => initializationTask ?? Task.FromResult(!string.IsNullOrEmpty(currentLanguageCode));
 
         public LocalizationTextResolver TextResolver
         {
@@ -124,19 +118,6 @@ namespace Runtime.Dialogue.Plugins.Localization
             EnsureInitialized();
         }
 
-        private void OnApplicationQuit()
-        {
-            isQuitting = true;
-        }
-
-        private void OnDestroy()
-        {
-            if (instance == this)
-            {
-                instance = null;
-            }
-        }
-
         private async void Start()
         {
             EnsureInitialized();
@@ -146,7 +127,8 @@ namespace Runtime.Dialogue.Plugins.Localization
                 // まだ言語が読み込まれていない場合のみデフォルト言語を適用
                 if (string.IsNullOrEmpty(currentLanguageCode))
                 {
-                    await ChangeLanguageAsync(config.DefaultLanguageCode);
+                    initializationTask = ChangeLanguageAsync(config.DefaultLanguageCode);
+                    await initializationTask;
                 }
             }
         }
@@ -241,7 +223,14 @@ namespace Runtime.Dialogue.Plugins.Localization
 
                 // 3. テキストリゾルバーへ反映
                 if (textResolver == null) textResolver = new LocalizationTextResolver();
-                textResolver.SetTable(newAssets.TextTable);
+                if (newAssets.TextTable != null)
+                {
+                    textResolver.SetTable(newAssets.TextTable);
+                }
+                else
+                {
+                    textResolver.SetPassthrough();
+                }
                 DialogueManager.TextResolver = textResolver;
 
                 // 4. フォントデータベースを UI View に反映

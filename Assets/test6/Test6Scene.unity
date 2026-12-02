@@ -2311,7 +2311,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.size
-      value: 10
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.data[1].id
@@ -2346,11 +2346,27 @@ PrefabInstance:
       value: test
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[10].id
+      value: TextanimTest
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[11].id
+      value: ScrambleTest
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.data[6].isEnabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.data[9].isEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[10].isEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[11].isEnabled
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
@@ -2386,6 +2402,14 @@ PrefabInstance:
       value: ChangePortraitTest
       objectReference: {fileID: 0}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[10].defaultTitle
+      value: ChangePortraitTest
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[11].defaultTitle
+      value: ChangePortraitTest
+      objectReference: {fileID: 0}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.data[6].directContainer
       value: 
       objectReference: {fileID: 11400000, guid: c506cc27cc8a72a44890eb3907072db7, type: 2}
@@ -2397,6 +2421,14 @@ PrefabInstance:
       propertyPath: entries.Array.data[9].directContainer
       value: 
       objectReference: {fileID: 11400000, guid: c506cc27cc8a72a44890eb3907072db7, type: 2}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[10].directContainer
+      value: 
+      objectReference: {fileID: 11400000, guid: 57609b07c00e26049a3e450da6e0f238, type: 2}
+    - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
+      propertyPath: entries.Array.data[11].directContainer
+      value: 
+      objectReference: {fileID: 11400000, guid: 2d40a99a8813b004e9eb595af3d7b2ca, type: 2}
     - target: {fileID: 4841780586033775980, guid: 3f8e9d0a1b2c4567890123456789abcd, type: 3}
       propertyPath: entries.Array.data[6].dialogueContainerAddress
       value: 

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcc6dcf3673927a488b8d4f7d6fd5ffb, type: 3}
+  m_Name: ScrambleTestContainer
+  m_EditorClassIdentifier: Assembly-CSharp::Runtime.Dialogue.Core.DialogueContainer
+  startNodeID: Node_78d1e
+  allNodes:
+  - graphPosition: {x: 100, y: 100}
+    nextNodeID: Node_92ce3
+    nodeID: Node_78d1e
+    speakerName: tester
+    dialogueText: "[dialogue_fade:type=in,time=0.5]\u6587\u5B57\u3092\u30E9\u30F3\u30C0\u30E0\u306A\u6570\u5B57\u3084\u8A18\u53F7\u306B\u5909\u5316\u3055\u305B\u3066\u304B\u3089\u5143\u306E\u6587\u5B57\u3078\u78BA\u5B9A\u3055\u305B\u308B\u6F14\u51FA\u306E\u30C6\u30B9\u30C8\u3092\u884C\u3044\u307E\u3059"
+    choices: []
+  - graphPosition: {x: 449, y: 100}
+    nextNodeID: Node_f3af4
+    nodeID: Node_92ce3
+    speakerName: "test1\u30FB\u57FA\u672C\u306E\u30C7\u30B3\u30FC\u30C9\u6F14\u51FA\uFF08\u5DE6\u304B\u3089\u9806\u756A\u306B1\u79D2\u304B\u3051\u3066\u78BA\u5B9A\uFF09"
+    dialogueText: " \u30BF\u30FC\u30B2\u30C3\u30C8\u306E\u540D\u524D\u306F [scramble]\u30B3\u30FC\u30C9\u30CD\u30FC\u30E0\u30FB\u30BC\u30ED[/scramble]
+      \u3060\u3002"
+    choices: []
+  - graphPosition: {x: 899, y: 100}
+    nextNodeID: Node_c143b
+    nodeID: Node_f3af4
+    speakerName: "test2\u30FB\u6570\u5B57\u3060\u3051\u306E\u30AB\u30A6\u30F3\u30C8\uFF0F\u89E3\u6790\u6F14\u51FA:"
+    dialogueText: " \u30A2\u30AF\u30BB\u30B9\u30B3\u30FC\u30C9 [scramble:chars=number,
+      duration=1.5, speed=25]849201[/scramble] \u3092\u5165\u529B\u3057\u305F\u3002"
+    choices: []
+  - graphPosition: {x: 1369, y: 100}
+    nextNodeID: Node_d2035
+    nodeID: Node_c143b
+    speakerName: "test3\u30FB\u8A18\u53F7\u3060\u3051\u3067\u4E0D\u6C17\u5473\u306A\u30CE\u30A4\u30BA\u6F14\u51FA\uFF08\u4E00\u6589\u306B\u78BA\u5B9A\uFF09"
+    dialogueText: "[scramble:chars=symbol, duration=1.2, sequential=false]\u3053\u3053\u306B\u306F\u8AB0\u3082\u3044\u306A\u3044[/scramble]\u2026\u306F\u305A\u3060\u3063\u305F\u3002"
+    choices: []
+  - graphPosition: {x: 1789, y: 100}
+    nextNodeID: Node_e59b6
+    nodeID: Node_d2035
+    speakerName: "test4\u30FB0\u30681\u306E\u30D0\u30A4\u30CA\u30EA\u30C7\u30FC\u30BF\u98A8\u6F14\u51FA\uFF08\u7D42\u4E86\u30BF\u30B0\u7701\u7565\u3067\u6587\u672B\u307E\u3067\u9069\u7528\uFF09"
+    dialogueText: "  \u30B7\u30B9\u30C6\u30E0\u89E3\u6790\u4E2D\u2026 [scramble:binary]\u30C7\u30FC\u30BF\u5FA9\u5143\u5B8C\u4E86\u3002"
+    choices: []
+  - graphPosition: {x: 2331, y: 100}
+    nextNodeID: Node_99fd5
+    nodeID: Node_e59b6
+    speakerName: 
+    dialogueText: "\u30C6\u30B9\u30C8\u7D42\u4E86"
+    choices: []
+  - graphPosition: {x: 2573, y: 100}
+    nextNodeID: 
+    nodeID: Node_99fd5
+    speakerName: 
+    dialogueText: '[end_dialogue:fade=0.5]'
+    choices: []
