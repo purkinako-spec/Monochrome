@@ -1345,6 +1345,10 @@ PrefabInstance:
       propertyPath: m_ReferenceResolution.y
       value: 960
       objectReference: {fileID: 0}
+    - target: {fileID: 6901523451963831446, guid: 5d41256e64d3d6a408092c52c4419709, type: 3}
+      propertyPath: m_ReferencePixelsPerUnit
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 7105291612750849335, guid: 5d41256e64d3d6a408092c52c4419709, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
