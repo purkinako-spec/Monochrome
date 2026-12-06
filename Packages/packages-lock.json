@@ -1,13 +1,14 @@
 {
   "dependencies": {
     "com.custom.drawing-system": {
-      "version": "file:C:/Users/G2546/Documents/GitHub/UnityDrawingSystem",
+      "version": "https://github.com/purkinako-spec/UnityDrawingSystem.git",
       "depth": 0,
-      "source": "local",
+      "source": "git",
       "dependencies": {
         "com.unity.inputsystem": "1.7.0",
         "com.unity.ugui": "2.0.0"
-      }
+      },
+      "hash": "9c84b8be38f61f01541f9c71f2397568909c555b"
     },
     "com.unity.2d.animation": {
       "version": "13.0.5",
