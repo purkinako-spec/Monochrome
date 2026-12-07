@@ -1,0 +1,166 @@
+using System;
+using UnityEngine;
+using Runtime.Dialogue.Core;
+
+namespace Monochrome.Core.Dialogue
+{
+    /// <summary>
+    /// 電話の状態を表す列挙型
+    /// </summary>
+    public enum PhoneCallState
+    {
+        /// <summary>待機中</summary>
+        Idle,
+        /// <summary>着信中（着信音再生中）</summary>
+        Ringing,
+        /// <summary>発信中（相手の応答待ち）</summary>
+        Calling,
+        /// <summary>通話中（会話進行中）</summary>
+        InCall
+    }
+
+    /// <summary>
+    /// 電話システムの管理クラス（シングルトン）
+    /// </summary>
+    public class PhoneCallManager : MonoBehaviour
+    {
+        // シングルトンインスタンス
+        private static PhoneCallManager _instance;
+        /// <summary>シングルトンインスタンスを取得</summary>
+        public static PhoneCallManager Instance
+        {
+            get
+            {
+                if (_instance == null)
+                {
+                    _instance = FindFirstObjectByType<PhoneCallManager>();
+                    if (_instance == null)
+                    {
+                        var go = new GameObject("PhoneCallManager");
+                        _instance = go.AddComponent<PhoneCallManager>();
+                        DontDestroyOnLoad(go);
+                    }
+                }
+                return _instance;
+            }
+        }
+
+        /// <summary>
+        /// ドメインリロード時の静的リセット
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStaticState()
+        {
+            _instance = null;
+        }
+
+        [Header("状態")]
+        [SerializeField] private PhoneCallState currentState = PhoneCallState.Idle;
+        /// <summary>現在の電話状態</summary>
+        public PhoneCallState CurrentState => currentState;
+
+        [Header("現在の着信データ")]
+        [SerializeField] private PhoneCallData currentCallData;
+        /// <summary>現在処理中の着信データ</summary>
+        public PhoneCallData CurrentCallData => currentCallData;
+
+        // イベント定義
+        /// <summary>着信開始時のイベント</summary>
+        public event Action<PhoneCallData> OnCallRinging;
+        /// <summary>発信開始時のイベント</summary>
+        public event Action<PhoneCallData> OnCallCalling;
+        /// <summary>通話開始時のイベント</summary>
+        public event Action<PhoneCallData> OnCallStarted;
+        /// <summary>通話終了時のイベント</summary>
+        public event Action<PhoneCallData> OnCallEnded;
+
+        private void Awake()
+        {
+            // シングルトンの初期化チェック
+            if (_instance != null && _instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+            _instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+
+        /// <summary>
+        /// 着信を開始する
+        /// </summary>
+        /// <param name="callData">着信データ</param>
+        public void StartIncomingCall(PhoneCallData callData)
+        {
+            if (!CanStartCall())
+            {
+                Debug.LogWarning("[PhoneCallManager] 現在、着信を開始できません。");
+                return;
+            }
+
+            currentCallData = callData;
+            currentState = PhoneCallState.Ringing;
+            OnCallRinging?.Invoke(callData);
+        }
+
+        /// <summary>
+        /// 着信に応答する
+        /// </summary>
+        public void AnswerCall()
+        {
+            if (currentState != PhoneCallState.Ringing || currentCallData == null)
+            {
+                Debug.LogWarning("[PhoneCallManager] 応答できる着信がありません。");
+                return;
+            }
+
+            currentState = PhoneCallState.InCall;
+            OnCallStarted?.Invoke(currentCallData);
+        }
+
+        /// <summary>
+        /// 発信を開始する
+        /// </summary>
+        /// <param name="launchEntry">会話起動エントリ</param>
+        public void StartOutgoingCall(DialogueLaunchEntry launchEntry)
+        {
+            if (!CanStartCall())
+            {
+                Debug.LogWarning("[PhoneCallManager] 現在、発信を開始できません。");
+                return;
+            }
+
+            // PhoneCallData を作成して発信処理を行う（スタブ）
+            var callData = ScriptableObject.CreateInstance<PhoneCallData>();
+            // 実際の実装では launchEntry からデータを設定
+            currentCallData = callData;
+            currentState = PhoneCallState.Calling;
+            OnCallCalling?.Invoke(callData);
+        }
+
+        /// <summary>
+        /// 通話を終了する
+        /// </summary>
+        public void EndCall()
+        {
+            if (currentState == PhoneCallState.Idle || currentCallData == null)
+            {
+                return;
+            }
+
+            var endedCallData = currentCallData;
+            currentState = PhoneCallState.Idle;
+            currentCallData = null;
+            OnCallEnded?.Invoke(endedCallData);
+        }
+
+        /// <summary>
+        /// 着信/発信を開始可能か判定する
+        /// </summary>
+        /// <returns>開始可能なら true</returns>
+        public bool CanStartCall()
+        {
+            return currentState == PhoneCallState.Idle;
+        }
+    }
+}
