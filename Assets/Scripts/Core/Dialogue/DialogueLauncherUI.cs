@@ -116,6 +116,10 @@ namespace Monochrome.Core.Dialogue
         [SerializeField, Tooltip("登録されている会話選択肢のリスト（Inspectorでの初期定義およびランタイム変更可能）")]
         private List<DialogueLaunchEntry> entries = new List<DialogueLaunchEntry>();
 
+        [Header("Phone Call Integration")]
+        [SerializeField, Tooltip("電話モードを有効にするか（trueの場合、会話開始時にPhoneCallManager経由で発信処理を行う）")]
+        private bool usePhoneCallMode = false;
+
         [Header("UI Elements (開始ボタン & パネル)")]
         [SerializeField, Tooltip("常時表示される開始ボタン（未指定時は自動生成）")]
         private Button launcherButton;
@@ -290,6 +294,13 @@ namespace Monochrome.Core.Dialogue
                 InputDeviceManager.Instance.OnDeviceChanged += HandleDeviceChanged;
             }
 
+            // PhoneCallManager のイベント購読
+            if (PhoneCallManager.Instance != null)
+            {
+                PhoneCallManager.Instance.OnInputLockChanged += HandlePhoneCallInputLockChanged;
+                PhoneCallManager.Instance.OnCallEnded += HandlePhoneCallEnded;
+            }
+
             UnityEngine.SceneManagement.SceneManager.sceneLoaded += HandleSceneLoaded;
         }
 
@@ -305,6 +316,13 @@ namespace Monochrome.Core.Dialogue
             if (input != null)
             {
                 input.OnDeviceChanged -= HandleDeviceChanged;
+            }
+
+            // PhoneCallManager のイベント解除
+            if (PhoneCallManager.Instance != null)
+            {
+                PhoneCallManager.Instance.OnInputLockChanged -= HandlePhoneCallInputLockChanged;
+                PhoneCallManager.Instance.OnCallEnded -= HandlePhoneCallEnded;
             }
 
             UnityEngine.SceneManagement.SceneManager.sceneLoaded -= HandleSceneLoaded;
@@ -1004,6 +1022,13 @@ namespace Monochrome.Core.Dialogue
         {
             if (entry == null) return;
 
+            // 電話モードの場合、PhoneCallManager 経由で発信処理を行う
+            if (usePhoneCallMode && PhoneCallManager.Instance != null)
+            {
+                PhoneCallManager.Instance.StartOutgoingCall(entry);
+                return;
+            }
+
             if (!string.IsNullOrEmpty(submitSEKey))
             {
                 DialogueAudioManager.Instance?.PlaySE(submitSEKey);
@@ -1133,6 +1158,25 @@ namespace Monochrome.Core.Dialogue
                 {
                     EventSystem.current.SetSelectedGameObject(null);
                 }
+            }
+        }
+
+        /// <summary>
+        /// PhoneCallManager からの入力ロック変更通知を受け取り、ランチャーボタンの操作可否を切り替えます。
+        /// </summary>
+        private void HandlePhoneCallInputLockChanged(bool locked)
+        {
+            SetLauncherButtonInteractable(!locked);
+        }
+
+        /// <summary>
+        /// PhoneCallManager からの通話終了通知を受け取り、電話モードかつランチャーが開いている場合は閉じます。
+        /// </summary>
+        private void HandlePhoneCallEnded(PhoneCallData data)
+        {
+            if (usePhoneCallMode && isOpen)
+            {
+                CloseLauncher();
             }
         }
 
