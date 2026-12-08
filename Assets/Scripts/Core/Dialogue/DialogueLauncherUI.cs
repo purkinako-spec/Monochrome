@@ -506,7 +506,7 @@ namespace Monochrome.Core.Dialogue
 
         public void ToggleLauncher()
         {
-            if (usePhoneCallMode && PhoneCallManager.Instance != null && PhoneCallManager.Instance.IsInputLocked)
+            if (usePhoneCallMode && PhoneCallManager.Instance != null && (PhoneCallManager.Instance.IsInputLocked || PhoneCallManager.Instance.CurrentState != PhoneCallState.Idle))
             {
                 return;
             }
@@ -517,7 +517,7 @@ namespace Monochrome.Core.Dialogue
 
         public void OpenLauncher()
         {
-            if (usePhoneCallMode && PhoneCallManager.Instance != null && PhoneCallManager.Instance.IsInputLocked)
+            if (usePhoneCallMode && PhoneCallManager.Instance != null && (PhoneCallManager.Instance.IsInputLocked || PhoneCallManager.Instance.CurrentState != PhoneCallState.Idle))
             {
                 return;
             }
