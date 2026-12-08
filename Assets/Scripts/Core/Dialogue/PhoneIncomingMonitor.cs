@@ -63,7 +63,7 @@ namespace Monochrome.Core.Dialogue
                 }
 
                 // フラグ条件をチェック
-                if (entry.Condition != null && flagManager != null)
+                if (flagManager != null)
                 {
                     if (!entry.Condition.IsSatisfied(flagManager))
                     {
