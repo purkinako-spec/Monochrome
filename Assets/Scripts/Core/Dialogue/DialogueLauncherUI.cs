@@ -340,9 +340,12 @@ namespace Monochrome.Core.Dialogue
                 {
                     if (currentState != DialogueState.Idle)
                     {
-                        // 会話開始時：もし選択パネルが開いていたら閉じる
-                        if (isOpen) CloseLauncher();
-                        ApplyButtonVisibility(false);
+                        // 会話開始時：もし選択パネルが開いていたら閉じる（電話モード時はHandlePhoneCallEndedで閉じるためスキップ）
+                        if (!usePhoneCallMode)
+                        {
+                            if (isOpen) CloseLauncher();
+                            ApplyButtonVisibility(false);
+                        }
                     }
                     else
                     {
