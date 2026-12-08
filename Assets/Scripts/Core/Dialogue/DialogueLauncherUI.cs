@@ -319,7 +319,7 @@ namespace Monochrome.Core.Dialogue
             }
 
             // PhoneCallManager のイベント解除
-            if (PhoneCallManager.Instance != null)
+            if (PhoneCallManager.HasInstance)
             {
                 PhoneCallManager.Instance.OnInputLockChanged -= HandlePhoneCallInputLockChanged;
                 PhoneCallManager.Instance.OnCallEnded -= HandlePhoneCallEnded;

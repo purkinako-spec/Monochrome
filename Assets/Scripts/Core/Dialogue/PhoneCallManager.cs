@@ -45,6 +45,9 @@ namespace Monochrome.Core.Dialogue
             }
         }
 
+        /// <summary>インスタンスが存在するかどうか（再生成せずに確認のみ）</summary>
+        public static bool HasInstance => _instance != null;
+
         /// <summary>
         /// ドメインリロード時の静的リセット
         /// </summary>
@@ -68,6 +71,9 @@ namespace Monochrome.Core.Dialogue
         [SerializeField] private bool isInputLocked = false;
         /// <summary>電話操作中の入力ロック状態</summary>
         public bool IsInputLocked => isInputLocked;
+
+        // 発信時の会話起動エントリ保持用
+        private DialogueLaunchEntry pendingLaunchEntry;
 
         // イベント定義
         /// <summary>着信開始時のイベント</summary>
@@ -156,6 +162,9 @@ namespace Monochrome.Core.Dialogue
             SetInputLock(true);
             OnPlayReceiverSE?.Invoke();
             OnCallCalling?.Invoke(callData);
+
+            // 会話起動エントリを保持（受話器ドロップダウン完了時に使用）
+            pendingLaunchEntry = launchEntry;
         }
 
         /// <summary>
@@ -167,7 +176,73 @@ namespace Monochrome.Core.Dialogue
             {
                 currentState = PhoneCallState.InCall;
                 OnCallStarted?.Invoke(currentCallData);
+
+                // 発信時の会話開始処理
+                if (pendingLaunchEntry != null && DialogueManager.Instance != null)
+                {
+                    StartDialogueFromEntry(pendingLaunchEntry);
+                    pendingLaunchEntry = null;
+                }
             }
+        }
+
+        /// <summary>
+        /// 保持しているエントリから会話を開始する
+        /// </summary>
+        private async void StartDialogueFromEntry(DialogueLaunchEntry entry)
+        {
+            if (entry == null) return;
+
+            DialogueContainer container = null;
+
+            // 1. 直接指定コンテナがあれば最優先
+            if (entry.directContainer != null)
+            {
+                container = entry.directContainer;
+            }
+            // 2. Addressables から非同期ロード
+            else if (!string.IsNullOrEmpty(entry.dialogueContainerAddress))
+            {
+                if (DialogueContainerManager.Instance != null)
+                {
+                    container = await DialogueContainerManager.Instance.LoadContainerAsync(entry.dialogueContainerAddress);
+                }
+                else
+                {
+                    Debug.LogWarning($"[PhoneCallManager] DialogueContainerManager が見つかりません。Address: {entry.dialogueContainerAddress}");
+                }
+            }
+
+            if (container == null)
+            {
+                Debug.LogWarning($"[PhoneCallManager] 会話コンテナが見つかりません。Entry ID: {entry.id}, Address: {entry.dialogueContainerAddress}");
+                EndCall();
+                return;
+            }
+
+            // プレイヤーの操作を会話ロック
+            if (PlayerController2D.LocalPlayer != null)
+            {
+                PlayerController2D.LocalPlayer.BlockState.AddBlocker(ActionBlocker.Dialogue);
+            }
+
+            Action onDialogueFinished = () =>
+            {
+                if (PlayerController2D.LocalPlayer != null)
+                {
+                    PlayerController2D.LocalPlayer.BlockState.RemoveBlocker(ActionBlocker.Dialogue);
+                }
+
+                if (entry.autoUnloadOnEnd && !string.IsNullOrEmpty(entry.dialogueContainerAddress))
+                {
+                    DialogueContainerManager.Instance?.UnloadContainer(entry.dialogueContainerAddress);
+                }
+
+                Debug.Log($"[PhoneCallManager] 会話が終了しました: {entry.id}");
+                EndCall();
+            };
+
+            DialogueManager.Instance.StartDialogue(container, gameObject, onDialogueFinished);
         }
 
         /// <summary>
