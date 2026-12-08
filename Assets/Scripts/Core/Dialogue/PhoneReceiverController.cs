@@ -98,7 +98,7 @@ namespace Monochrome.Core.Dialogue
         /// </summary>
         private void OnReceiverButtonPressed()
         {
-            if (callManager == null || callManager.CurrentState != PhoneCallState.Ringing || callManager.IsInputLocked)
+            if (callManager == null || callManager.CurrentState != PhoneCallState.Ringing)
             {
                 return;
             }
