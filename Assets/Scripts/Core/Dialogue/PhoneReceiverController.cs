@@ -47,7 +47,7 @@ namespace Monochrome.Core.Dialogue
             if (manager != null && manager.CurrentState == PhoneCallState.Ringing)
             {
                 var keyboard = Keyboard.current;
-                if (keyboard != null && (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame))
+                if (keyboard != null && keyboard.qKey.wasPressedThisFrame)
                 {
                     OnReceiverButtonPressed();
                 }
