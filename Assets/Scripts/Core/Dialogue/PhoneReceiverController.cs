@@ -13,6 +13,9 @@ namespace Monochrome.Core.Dialogue
         [Header("受話器ボタン")]
         [SerializeField] private Button receiverButton;
 
+        [Header("ケーブル画像")]
+        [SerializeField] private Image cableImage;
+
         [Header("アニメーターパラメータ名")]
         [SerializeField] private string notifyTriggerName = "Notify";
         [SerializeField] private string dropDownTriggerName = "DropDown";
@@ -30,6 +33,11 @@ namespace Monochrome.Core.Dialogue
             {
                 receiverButton.onClick.AddListener(OnReceiverButtonPressed);
                 receiverButton.interactable = false;
+            }
+
+            if (cableImage != null)
+            {
+                cableImage.raycastTarget = false;
             }
         }
 
