@@ -32,7 +32,6 @@ namespace Monochrome.Core.Dialogue
             if (receiverButton != null)
             {
                 receiverButton.onClick.AddListener(OnReceiverButtonPressed);
-                receiverButton.interactable = false;
             }
 
             if (cableImage != null)
@@ -62,7 +61,7 @@ namespace Monochrome.Core.Dialogue
         }
 
         /// <summary>
-        /// 着信時の処理：Notifyトリガー再生＆ボタン有効化
+        /// 着信時の処理：Notifyトリガー再生
         /// </summary>
         private void HandleCallRinging(PhoneCallData callData)
         {
@@ -70,24 +69,16 @@ namespace Monochrome.Core.Dialogue
             {
                 animator.SetTrigger(notifyTriggerName);
             }
-            if (receiverButton != null)
-            {
-                receiverButton.interactable = true;
-            }
         }
 
         /// <summary>
-        /// 発信時の処理：DropDownトリガー再生＆ボタン無効化
+        /// 発信時の処理：DropDownトリガー再生
         /// </summary>
         private void HandleCallCalling(PhoneCallData callData)
         {
             if (animator != null)
             {
                 animator.SetTrigger(dropDownTriggerName);
-            }
-            if (receiverButton != null)
-            {
-                receiverButton.interactable = false;
             }
         }
 
@@ -100,10 +91,6 @@ namespace Monochrome.Core.Dialogue
             {
                 animator.SetTrigger(retractTriggerName);
             }
-            if (receiverButton != null)
-            {
-                receiverButton.interactable = false;
-            }
         }
 
         /// <summary>
@@ -111,18 +98,16 @@ namespace Monochrome.Core.Dialogue
         /// </summary>
         private void OnReceiverButtonPressed()
         {
-            if (callManager.CurrentState == PhoneCallState.Ringing)
+            if (callManager == null || callManager.CurrentState != PhoneCallState.Ringing || callManager.IsInputLocked)
             {
-                callManager.AnswerCall();
-                // DropDown アニメーションを再生
-                if (animator != null)
-                {
-                    animator.SetTrigger(dropDownTriggerName);
-                }
-                if (receiverButton != null)
-                {
-                    receiverButton.interactable = false;
-                }
+                return;
+            }
+
+            callManager.AnswerCall();
+            // DropDown アニメーションを再生
+            if (animator != null)
+            {
+                animator.SetTrigger(dropDownTriggerName);
             }
         }
 

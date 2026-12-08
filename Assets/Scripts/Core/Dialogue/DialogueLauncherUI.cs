@@ -503,12 +503,22 @@ namespace Monochrome.Core.Dialogue
 
         public void ToggleLauncher()
         {
+            if (usePhoneCallMode && PhoneCallManager.Instance != null && PhoneCallManager.Instance.IsInputLocked)
+            {
+                return;
+            }
+
             if (isOpen) CloseLauncher();
             else OpenLauncher();
         }
 
         public void OpenLauncher()
         {
+            if (usePhoneCallMode && PhoneCallManager.Instance != null && PhoneCallManager.Instance.IsInputLocked)
+            {
+                return;
+            }
+
             if (isOpen) return;
             if (!isButtonInteractable) return;
 
@@ -770,6 +780,11 @@ namespace Monochrome.Core.Dialogue
         /// </summary>
         public void MoveDown()
         {
+            if (usePhoneCallMode && PhoneCallManager.Instance != null && PhoneCallManager.Instance.IsInputLocked)
+            {
+                return;
+            }
+
             int total = currentAvailableEntries.Count;
             int slotCount = slotButtons.Count;
             if (total <= 1) return;
@@ -800,6 +815,11 @@ namespace Monochrome.Core.Dialogue
         /// </summary>
         public void MoveUp()
         {
+            if (usePhoneCallMode && PhoneCallManager.Instance != null && PhoneCallManager.Instance.IsInputLocked)
+            {
+                return;
+            }
+
             int total = currentAvailableEntries.Count;
             int slotCount = slotButtons.Count;
             if (total <= 1) return;
@@ -1022,6 +1042,11 @@ namespace Monochrome.Core.Dialogue
         {
             if (entry == null) return;
 
+            if (usePhoneCallMode && PhoneCallManager.Instance != null && PhoneCallManager.Instance.IsInputLocked)
+            {
+                return;
+            }
+
             // 電話モードの場合、PhoneCallManager 経由で発信処理を行う
             if (usePhoneCallMode && PhoneCallManager.Instance != null)
             {
@@ -1162,11 +1187,12 @@ namespace Monochrome.Core.Dialogue
         }
 
         /// <summary>
-        /// PhoneCallManager からの入力ロック変更通知を受け取り、ランチャーボタンの操作可否を切り替えます。
+        /// PhoneCallManager からの入力ロック変更通知を受け取ります。
+        /// ボタンの interactable 制御は行わず、各入力処理で IsInputLocked を判定します。
         /// </summary>
         private void HandlePhoneCallInputLockChanged(bool locked)
         {
-            SetLauncherButtonInteractable(!locked);
+            // 何もしない（各入力処理で PhoneCallManager.Instance.IsInputLocked を直接判定するため）
         }
 
         /// <summary>
