@@ -2,7 +2,9 @@ using System;
 using UnityEngine;
 using Runtime.Dialogue;
 using Runtime.Dialogue.Core;
+using Runtime.Dialogue.Logic;
 using Monochrome.Core.Character;
+using Monochrome.Core.Input;
 
 namespace Monochrome.Core.Dialogue
 {
