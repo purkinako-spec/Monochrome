@@ -125,7 +125,6 @@ namespace Monochrome.Core.Dialogue
 
             currentCallData = callData;
             currentState = PhoneCallState.Ringing;
-            SetInputLock(true);
             OnPlayRingtone?.Invoke();
             OnCallRinging?.Invoke(callData);
         }
@@ -142,6 +141,7 @@ namespace Monochrome.Core.Dialogue
             }
 
             currentState = PhoneCallState.Calling;
+            SetInputLock(true);
             OnStopRingtone?.Invoke();
             OnPlayReceiverSE?.Invoke();
             // ここで DropDown アニメーションを開始し、完了時に NotifyReceiverDropped() が呼ばれる想定
