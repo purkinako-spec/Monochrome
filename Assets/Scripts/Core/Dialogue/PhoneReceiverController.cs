@@ -30,14 +30,18 @@ namespace Monochrome.Core.Dialogue
             animator = GetComponent<Animator>();
             callManager = PhoneCallManager.Instance;
 
-            if (receiverButton != null)
-            {
-                receiverButton.onClick.AddListener(OnReceiverButtonPressed);
-            }
-
             if (cableImage != null)
             {
                 cableImage.raycastTarget = false;
+            }
+        }
+
+        private void Start()
+        {
+            if (receiverButton != null)
+            {
+                receiverButton.onClick.RemoveListener(OnReceiverButtonPressed);
+                receiverButton.onClick.AddListener(OnReceiverButtonPressed);
             }
         }
 
