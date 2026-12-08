@@ -43,7 +43,8 @@ namespace Monochrome.Core.Dialogue
 
         private void Update()
         {
-            if (callManager != null && callManager.CurrentState == PhoneCallState.Ringing)
+            var manager = PhoneCallManager.Instance;
+            if (manager != null && manager.CurrentState == PhoneCallState.Ringing)
             {
                 var keyboard = Keyboard.current;
                 if (keyboard != null && (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame))
@@ -112,12 +113,14 @@ namespace Monochrome.Core.Dialogue
         private void OnReceiverButtonPressed()
         {
             Debug.Log("[PhoneReceiverController] 受話器ボタンが押されました");
-            if (callManager == null || callManager.CurrentState != PhoneCallState.Ringing)
+            var manager = PhoneCallManager.Instance;
+            Debug.Log($"[PhoneReceiverController] CurrentState: {manager?.CurrentState}");
+            if (manager == null || manager.CurrentState != PhoneCallState.Ringing)
             {
                 return;
             }
 
-            callManager.AnswerCall();
+            manager.AnswerCall();
             // DropDown アニメーションを再生
             if (animator != null)
             {
