@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
+using Runtime.Dialogue;
 using Runtime.Dialogue.Core;
+using Monochrome.Core.Character;
 
 namespace Monochrome.Core.Dialogue
 {
