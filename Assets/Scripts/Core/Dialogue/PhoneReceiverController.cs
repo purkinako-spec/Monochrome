@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 namespace Monochrome.Core.Dialogue
 {
@@ -37,6 +38,18 @@ namespace Monochrome.Core.Dialogue
             if (cableImage != null)
             {
                 cableImage.raycastTarget = false;
+            }
+        }
+
+        private void Update()
+        {
+            if (callManager != null && callManager.CurrentState == PhoneCallState.Ringing)
+            {
+                var keyboard = Keyboard.current;
+                if (keyboard != null && (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame || keyboard.eKey.wasPressedThisFrame))
+                {
+                    OnReceiverButtonPressed();
+                }
             }
         }
 
@@ -98,6 +111,7 @@ namespace Monochrome.Core.Dialogue
         /// </summary>
         private void OnReceiverButtonPressed()
         {
+            Debug.Log("[PhoneReceiverController] 受話器ボタンが押されました");
             if (callManager == null || callManager.CurrentState != PhoneCallState.Ringing)
             {
                 return;

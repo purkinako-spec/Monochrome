@@ -141,6 +141,7 @@ namespace Monochrome.Core.Dialogue
                 return;
             }
 
+            currentState = PhoneCallState.Calling;
             OnStopRingtone?.Invoke();
             OnPlayReceiverSE?.Invoke();
             // ここで DropDown アニメーションを開始し、完了時に NotifyReceiverDropped() が呼ばれる想定
@@ -181,11 +182,10 @@ namespace Monochrome.Core.Dialogue
                 currentState = PhoneCallState.InCall;
                 OnCallStarted?.Invoke(currentCallData);
 
-                // 発信時の会話開始処理
-                if (pendingLaunchEntry != null && DialogueManager.Instance != null)
+                // currentCallData から会話を開始
+                if (currentCallData != null && DialogueManager.Instance != null)
                 {
-                    StartDialogueFromEntry(pendingLaunchEntry);
-                    pendingLaunchEntry = null;
+                    StartDialogueFromCallData(currentCallData);
                 }
             }
         }
@@ -243,6 +243,65 @@ namespace Monochrome.Core.Dialogue
                 }
 
                 Debug.Log($"[PhoneCallManager] 会話が終了しました: {entry.id}");
+                EndCall();
+            };
+
+            DialogueManager.Instance.StartDialogue(container, gameObject, onDialogueFinished);
+        }
+
+        /// <summary>
+        /// 着信データから会話を開始する
+        /// </summary>
+        private async void StartDialogueFromCallData(PhoneCallData callData)
+        {
+            if (callData == null) return;
+
+            DialogueContainer container = null;
+
+            // 1. 直接指定コンテナがあれば最優先
+            if (callData.DirectContainer != null)
+            {
+                container = callData.DirectContainer;
+            }
+            // 2. Addressables から非同期ロード
+            else if (!string.IsNullOrEmpty(callData.DialogueContainerAddress))
+            {
+                if (DialogueContainerManager.Instance != null)
+                {
+                    container = await DialogueContainerManager.Instance.LoadContainerAsync(callData.DialogueContainerAddress);
+                }
+                else
+                {
+                    Debug.LogWarning($"[PhoneCallManager] DialogueContainerManager が見つかりません。Address: {callData.DialogueContainerAddress}");
+                }
+            }
+
+            if (container == null)
+            {
+                Debug.LogWarning($"[PhoneCallManager] 会話コンテナが見つかりません。CallData: {callData.name}, Address: {callData.DialogueContainerAddress}");
+                EndCall();
+                return;
+            }
+
+            // プレイヤーの操作を会話ロック
+            if (PlayerController2D.LocalPlayer != null)
+            {
+                PlayerController2D.LocalPlayer.BlockState.AddBlocker(ActionBlocker.Dialogue);
+            }
+
+            Action onDialogueFinished = () =>
+            {
+                if (PlayerController2D.LocalPlayer != null)
+                {
+                    PlayerController2D.LocalPlayer.BlockState.RemoveBlocker(ActionBlocker.Dialogue);
+                }
+
+                if (!string.IsNullOrEmpty(callData.DialogueContainerAddress))
+                {
+                    DialogueContainerManager.Instance?.UnloadContainer(callData.DialogueContainerAddress);
+                }
+
+                Debug.Log($"[PhoneCallManager] 会話が終了しました: {callData.name}");
                 EndCall();
             };
 
