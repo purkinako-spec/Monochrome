@@ -10,7 +10,7 @@ namespace Monochrome.Core.Dialogue
     public class PhoneIncomingMonitor : MonoBehaviour
     {
         [Header("着信データリスト")]
-        [SerializeField] private List<PhoneCallEntry> callEntries = new List<PhoneCallEntry>();
+        [SerializeField] private List<PhoneCallData> callDataList = new List<PhoneCallData>();
 
         [Header("監視設定")]
         [SerializeField] private float checkInterval = 1.0f;
@@ -48,39 +48,56 @@ namespace Monochrome.Core.Dialogue
                 return;
             }
 
-            foreach (var entry in callEntries)
+            foreach (var data in callDataList)
             {
-                if (string.IsNullOrEmpty(entry.CallId))
+                if (data == null)
                 {
-                    Debug.LogWarning("[PhoneIncomingMonitor] CallId が設定されていないエントリがあります。");
+                    Debug.LogWarning("[PhoneIncomingMonitor] null の PhoneCallData が含まれています。");
+                    continue;
+                }
+
+                if (string.IsNullOrEmpty(data.CallId))
+                {
+                    Debug.LogWarning("[PhoneIncomingMonitor] CallId が設定されていない PhoneCallData があります。");
                     continue;
                 }
 
                 // 既に着信済みの場合はスキップ
-                if (triggeredCallIds.Contains(entry.CallId))
+                if (triggeredCallIds.Contains(data.CallId))
                 {
                     continue;
                 }
 
-                // フラグ条件をチェック
-                if (flagManager != null)
+                // フラグ条件をチェック（全ての条件を満たす必要がある）
+                if (flagManager != null && data.Conditions != null)
                 {
-                    if (!entry.Condition.IsSatisfied(flagManager))
+                    bool allSatisfied = true;
+                    foreach (var condition in data.Conditions)
+                    {
+                        if (!condition.IsSatisfied(flagManager))
+                        {
+                            allSatisfied = false;
+                            break;
+                        }
+                    }
+                    if (!allSatisfied)
                     {
                         continue;
                     }
                 }
 
-                // 着信データが設定されているかチェック
-                if (entry.CallData == null)
+                // 確率判定（0〜1）
+                if (data.Probability < 1f)
                 {
-                    Debug.LogWarning($"[PhoneIncomingMonitor] CallId: {entry.CallId} に PhoneCallData が設定されていません。");
-                    continue;
+                    if (Random.value > data.Probability)
+                    {
+                        continue;
+                    }
                 }
 
                 // 着信を開始
-                callManager.StartIncomingCall(entry.CallData);
-                triggeredCallIds.Add(entry.CallId);
+                callManager.StartIncomingCall(data);
+                triggeredCallIds.Add(data.CallId);
             }
         }
 
@@ -99,21 +116,5 @@ namespace Monochrome.Core.Dialogue
         {
             triggeredCallIds.Clear();
         }
-    }
-
-    /// <summary>
-    /// 着信エントリ：着信データと発火条件をセットで管理
-    /// </summary>
-    [System.Serializable]
-    public class PhoneCallEntry
-    {
-        [Tooltip("着信の一意なID（重複発火防止用）")]
-        public string CallId;
-
-        [Tooltip("着信データ")]
-        public PhoneCallData CallData;
-
-        [Tooltip("着信発火条件（FlagCondition）")]
-        public FlagCondition Condition;
     }
 }
