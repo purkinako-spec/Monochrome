@@ -64,6 +64,11 @@ namespace Monochrome.Core.Dialogue
         /// <summary>現在処理中の着信データ</summary>
         public PhoneCallData CurrentCallData => currentCallData;
 
+        [Header("入力ロック")]
+        [SerializeField] private bool isInputLocked = false;
+        /// <summary>電話操作中の入力ロック状態</summary>
+        public bool IsInputLocked => isInputLocked;
+
         // イベント定義
         /// <summary>着信開始時のイベント</summary>
         public event Action<PhoneCallData> OnCallRinging;
@@ -73,6 +78,16 @@ namespace Monochrome.Core.Dialogue
         public event Action<PhoneCallData> OnCallStarted;
         /// <summary>通話終了時のイベント</summary>
         public event Action<PhoneCallData> OnCallEnded;
+        /// <summary>入力ロック変更時のイベント</summary>
+        public event Action<bool> OnInputLockChanged;
+
+        // サウンド再生用フック
+        /// <summary>着信音再生要求</summary>
+        public event Action OnPlayRingtone;
+        /// <summary>着信音停止要求</summary>
+        public event Action OnStopRingtone;
+        /// <summary>受話器SE再生要求</summary>
+        public event Action OnPlayReceiverSE;
 
         private void Awake()
         {
@@ -100,11 +115,13 @@ namespace Monochrome.Core.Dialogue
 
             currentCallData = callData;
             currentState = PhoneCallState.Ringing;
+            SetInputLock(true);
+            OnPlayRingtone?.Invoke();
             OnCallRinging?.Invoke(callData);
         }
 
         /// <summary>
-        /// 着信に応答する
+        /// 着信に応答する（ボタン押下時などから呼ばれる）
         /// </summary>
         public void AnswerCall()
         {
@@ -114,8 +131,9 @@ namespace Monochrome.Core.Dialogue
                 return;
             }
 
-            currentState = PhoneCallState.InCall;
-            OnCallStarted?.Invoke(currentCallData);
+            OnStopRingtone?.Invoke();
+            OnPlayReceiverSE?.Invoke();
+            // ここで DropDown アニメーションを開始し、完了時に NotifyReceiverDropped() が呼ばれる想定
         }
 
         /// <summary>
@@ -135,7 +153,21 @@ namespace Monochrome.Core.Dialogue
             // 実際の実装では launchEntry からデータを設定
             currentCallData = callData;
             currentState = PhoneCallState.Calling;
+            SetInputLock(true);
+            OnPlayReceiverSE?.Invoke();
             OnCallCalling?.Invoke(callData);
+        }
+
+        /// <summary>
+        /// 受話器ドロップダウンアニメーション完了通知を受け取る
+        /// </summary>
+        public void NotifyReceiverDropped()
+        {
+            if (currentState == PhoneCallState.Ringing || currentState == PhoneCallState.Calling)
+            {
+                currentState = PhoneCallState.InCall;
+                OnCallStarted?.Invoke(currentCallData);
+            }
         }
 
         /// <summary>
@@ -151,6 +183,7 @@ namespace Monochrome.Core.Dialogue
             var endedCallData = currentCallData;
             currentState = PhoneCallState.Idle;
             currentCallData = null;
+            SetInputLock(false);
             OnCallEnded?.Invoke(endedCallData);
         }
 
@@ -161,6 +194,19 @@ namespace Monochrome.Core.Dialogue
         public bool CanStartCall()
         {
             return currentState == PhoneCallState.Idle;
+        }
+
+        /// <summary>
+        /// 入力ロック状態を設定する
+        /// </summary>
+        /// <param name="locked">ロックするかどうか</param>
+        private void SetInputLock(bool locked)
+        {
+            if (isInputLocked != locked)
+            {
+                isInputLocked = locked;
+                OnInputLockChanged?.Invoke(isInputLocked);
+            }
         }
     }
 }
