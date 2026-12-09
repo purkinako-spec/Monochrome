@@ -87,6 +87,12 @@ namespace Monochrome.Core.Dialogue
             {
                 animator.SetTrigger(notifyTriggerName);
             }
+
+            if (receiverButton != null)
+            {
+                receiverButton.onClick.RemoveListener(OnReceiverButtonPressed);
+                receiverButton.onClick.AddListener(OnReceiverButtonPressed);
+            }
         }
 
         /// <summary>
